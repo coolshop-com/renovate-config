@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Python (uv / pyproject.toml, or requirements/*.txt): exact pins, pre-commit hooks, and Python and Django feature releases reviewed like majors.",
+  "description": "Python (uv / pyproject.toml, or requirements/*.txt): exact pins (requires-python stays a range), pre-commit hooks, Python and Django feature releases and 0.x minors reviewed like majors, OpenTelemetry as one group.",
   "rangeStrategy": "pin",
   "pip_requirements": {
     "managerFilePatterns": [

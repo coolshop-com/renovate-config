@@ -30,7 +30,7 @@ Coolshop's shared [Renovate](https://docs.renovatebot.com/) presets. One policy 
 | --- | --- |
 | `github>coolshop-com/renovate-config` | Every repository (Docker, GitHub Actions, the policy above) |
 | `…:go` | Go modules: indirect modules too, `go mod tidy`, `/vN` import paths on majors, Go toolchain |
-| `…:python` | uv / `pyproject.toml`: exact pins, pre-commit hooks, Python and Django feature releases |
+| `…:python` | uv / `pyproject.toml`: exact pins (`requires-python` stays a range), pre-commit hooks, Python and Django feature releases and 0.x minors reviewed, OpenTelemetry as one group |
 | `…:javascript` | npm, pnpm, yarn: ranges bumped with the lock file, Node runtime as one PR |
 | `…:dotnet` | NuGet, `global.json`, dotnet images: a .NET major as one PR |
 

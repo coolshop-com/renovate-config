@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "JavaScript / TypeScript (npm, pnpm, yarn): bump ranges with the lock file; the Node runtime moves as one reviewed PR.",
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "description": "Node runtime: image, .nvmrc/.node-version, engines and setup-node together.",
+      "matchPackageNames": [
+        "node",
+        "/^(docker\\.io/)?(library/)?node$/"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "Node.js runtime",
+      "groupSlug": "node-runtime"
+    }
+  ]
+}

@@ -92,7 +92,7 @@
       ]
     },
     {
-      "description": "OpenTelemetry's API/SDK (1.x) and its instrumentation (0.x beta) pin each other's releases (the SDK pins semantic-conventions to one instrumentation version): they move as one group, or neither lock resolves. A 0.x minor in it makes the group reviewed (rule above).",
+      "description": "OpenTelemetry's API/SDK (1.x) and its instrumentation (0.x beta) pin each other's releases (the SDK pins semantic-conventions to one instrumentation version): they move as one group, or neither lock resolves. The instrumentation is only ever a beta, and Renovate keeps a beta on its own release (0.66b2 -> 0.66b3 only) unless unstable versions are allowed. A 0.x minor in the group makes it reviewed (rule above).",
       "matchDatasources": [
         "pypi"
       ],
@@ -100,7 +100,8 @@
         "opentelemetry-*"
       ],
       "groupName": "OpenTelemetry",
-      "groupSlug": "opentelemetry"
+      "groupSlug": "opentelemetry",
+      "ignoreUnstable": false
     }
   ]
 }

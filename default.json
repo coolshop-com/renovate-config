@@ -33,6 +33,18 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "nginx: stay on stable releases (even minor, 1.30.x); odd minors (1.31.x) are mainline.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "nginx",
+        "/^(docker\\.io/)?(library/)?nginx$/",
+        "nginxinc/nginx-unprivileged"
+      ],
+      "allowedVersions": "/^\\d+\\.\\d*[02468]\\.\\d+/"
+    },
+    {
       "description": "Non-major: one weekly branch, pushed to the default branch without a PR once CI is green, during working hours only (a merge may deploy).",
       "matchUpdateTypes": [
         "minor",

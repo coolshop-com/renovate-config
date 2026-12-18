@@ -4,9 +4,11 @@
   "rangeStrategy": "bump",
   "packageRules": [
     {
-      "description": "setup-node keeps its major version: pinning it to a patch would churn every week.",
+      "description": "setup-node, .nvmrc and .node-version keep their major version: pinning them to a patch would churn every week.",
       "matchManagers": [
-        "github-actions"
+        "github-actions",
+        "nvm",
+        "nodenv"
       ],
       "matchDepNames": [
         "node"
@@ -24,6 +26,23 @@
       ],
       "groupName": "Node.js runtime",
       "groupSlug": "node-runtime"
+    },
+    {
+      "description": "0.x packages: a minor may break (semver), so it gets its own PR instead of riding along in the weekly group.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchCurrentVersion": "/^[~^]?v?0\\./",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "0.x minor updates",
+      "groupSlug": "zerover-minor",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "major"
+      ]
     }
   ]
 }

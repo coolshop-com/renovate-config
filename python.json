@@ -1,17 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Python (uv / pyproject.toml): exact pins, pre-commit hooks, and Python and Django feature releases reviewed like majors.",
+  "description": "Python (uv / pyproject.toml, or requirements/*.txt): exact pins, pre-commit hooks, and Python and Django feature releases reviewed like majors.",
   "rangeStrategy": "pin",
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/(^|/)requirements/[^/]+\\.txt$/"
+    ]
+  },
   "pre-commit": {
     "enabled": true
   },
   "packageRules": [
     {
-      "description": "Python feature releases (3.x): the image, requires-python and workflows move together, reviewed.",
-      "matchPackageNames": [
-        "python",
-        "/^(docker\\.io/)?(library/)?python$/"
+      "description": "setup-python keeps its X.Y version: pinning it to a patch would churn every week.",
+      "matchManagers": [
+        "github-actions"
       ],
+      "matchDepNames": [
+        "python"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "Python feature releases (3.x): the image, setup-python and requires-python move together, reviewed. Matched by dependency name: setup-python's package is actions/python-versions.",
       "matchUpdateTypes": [
         "minor"
       ],
@@ -23,7 +34,11 @@
         "dependencies",
         "major"
       ],
-      "prPriority": 10
+      "prPriority": 10,
+      "matchDepNames": [
+        "python",
+        "/^(docker\\.io/)?(library/)?python$/"
+      ]
     },
     {
       "description": "Django feature releases (6.0 -> 6.1) change behaviour and add system checks: reviewed.",

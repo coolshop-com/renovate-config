@@ -4,8 +4,18 @@
   "rangeStrategy": "bump",
   "packageRules": [
     {
-      "description": "Node runtime: image, .nvmrc/.node-version, engines and setup-node together.",
-      "matchPackageNames": [
+      "description": "setup-node keeps its major version: pinning it to a patch would churn every week.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "node"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "Node runtime: image, .nvmrc/.node-version, engines and setup-node together. Matched by dependency name: setup-node's package is actions/node-versions.",
+      "matchDepNames": [
         "node",
         "/^(docker\\.io/)?(library/)?node$/"
       ],

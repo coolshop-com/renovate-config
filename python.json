@@ -90,6 +90,17 @@
         "dependencies",
         "major"
       ]
+    },
+    {
+      "description": "OpenTelemetry's API/SDK (1.x) and its instrumentation (0.x beta) pin each other's releases (the SDK pins semantic-conventions to one instrumentation version): they move as one group, or neither lock resolves. A 0.x minor in it makes the group reviewed (rule above).",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "opentelemetry-*"
+      ],
+      "groupName": "OpenTelemetry",
+      "groupSlug": "opentelemetry"
     }
   ]
 }

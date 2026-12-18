@@ -32,7 +32,7 @@
       "matchManagers": [
         "npm"
       ],
-      "matchCurrentVersion": "/^[~^]?v?0\\./",
+      "matchCurrentVersion": "<1.0.0",
       "matchUpdateTypes": [
         "minor"
       ],

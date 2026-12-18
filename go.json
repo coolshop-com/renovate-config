@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Go: indirect modules too, tidy go.sum, rewrite /vN import paths on majors; a new Go feature release (1.x) gets its own PR like a major.",
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "packageRules": [
+    {
+      "description": "Indirect modules (x/net, grpc…) carry most of the security fixes.",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true
+    },
+    {
+      "description": "Keep the go directive in go.mod moving.",
+      "matchDatasources": ["golang-version"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Go feature releases: the go directive, toolchain and golang images move together, reviewed.",
+      "matchDatasources": ["golang-version", "docker"],
+      "matchPackageNames": ["go", "golang", "/^(docker\\.io/)?(library/)?golang$/"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "Go toolchain",
+      "groupSlug": "go-toolchain",
+      "schedule": [],
+      "automerge": false,
+      "labels": ["dependencies", "major"],
+      "prPriority": 10
+    }
+  ]
+}

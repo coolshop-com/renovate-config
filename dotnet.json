@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": ".NET (NuGet, global.json, dotnet images): a new .NET major moves SDK, images and the Microsoft packages that track it in one reviewed PR.",
+  "packageRules": [
+    {
+      "description": "A .NET major: SDK, runtime images and the framework packages versioned with it, together.",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": [
+        "dotnet-sdk",
+        "mcr.microsoft.com/dotnet/**",
+        "Microsoft.AspNetCore.**",
+        "Microsoft.EntityFrameworkCore**",
+        "Microsoft.Extensions.**",
+        "System.**"
+      ],
+      "groupName": ".NET runtime",
+      "groupSlug": "dotnet-runtime"
+    }
+  ]
+}

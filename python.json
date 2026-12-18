@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Python (uv / pyproject.toml): exact pins, pre-commit hooks, and Python and Django feature releases reviewed like majors.",
+  "rangeStrategy": "pin",
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Python feature releases (3.x): the image, requires-python and workflows move together, reviewed.",
+      "matchPackageNames": [
+        "python",
+        "/^(docker\\.io/)?(library/)?python$/"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "Python runtime",
+      "groupSlug": "python-runtime",
+      "schedule": [],
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "major"
+      ],
+      "prPriority": 10
+    },
+    {
+      "description": "Django feature releases (6.0 -> 6.1) change behaviour and add system checks: reviewed.",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "django"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "Django feature release",
+      "schedule": [],
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "major"
+      ],
+      "prPriority": 10,
+      "groupSlug": "django-feature"
+    }
+  ]
+}

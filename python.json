@@ -72,14 +72,14 @@
       "groupSlug": "django-feature"
     },
     {
-      "description": "0.x packages, hooks and images (uv, ruff, holidays): a minor may break (semver; uv and ruff use minors for breaking changes), so they get one reviewed PR a week instead of riding along in the weekly group.",
+      "description": "0.x packages, hooks and images (uv, ruff, holidays): a minor may break (semver; uv and ruff use minors for breaking changes), so they get one reviewed PR a week instead of riding along in the weekly group. Matched on the written value: Docker versioning has no ranges.",
       "matchManagers": [
         "pep621",
         "pip_requirements",
         "pre-commit",
         "dockerfile"
       ],
-      "matchCurrentVersion": "<1.0.0",
+      "matchCurrentValue": "/^(==)?v?0\\./",
       "matchUpdateTypes": [
         "minor"
       ],

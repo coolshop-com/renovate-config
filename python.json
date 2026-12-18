@@ -22,6 +22,16 @@
       "rangeStrategy": "replace"
     },
     {
+      "description": "requires-python is a range (>=3.15,<3.16), not a pin: pinning it would turn it into ==3.15.3. Replaced only when a Python feature release falls outside it, together with the image and setup-python.",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
       "description": "Python feature releases (3.x): the image, setup-python and requires-python move together, reviewed. Matched by dependency name: setup-python's package is actions/python-versions.",
       "matchUpdateTypes": [
         "minor"
@@ -60,6 +70,26 @@
       ],
       "prPriority": 10,
       "groupSlug": "django-feature"
+    },
+    {
+      "description": "0.x packages, hooks and images (uv, ruff, holidays): a minor may break (semver; uv and ruff use minors for breaking changes), so they get one reviewed PR a week instead of riding along in the weekly group.",
+      "matchManagers": [
+        "pep621",
+        "pip_requirements",
+        "pre-commit",
+        "dockerfile"
+      ],
+      "matchCurrentVersion": "<1.0.0",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "0.x minor updates",
+      "groupSlug": "zerover-minor",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "major"
+      ]
     }
   ]
 }

@@ -15,26 +15,53 @@
   "prConcurrentLimit": 10,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 7am on monday"]
+    "schedule": [
+      "before 7am on monday"
+    ]
   },
   "vulnerabilityAlerts": {
-    "labels": ["security"]
+    "labels": [
+      "security"
+    ]
   },
   "packageRules": [
     {
+      "description": "Docker registries mostly publish no release date, and Renovate holds back any release whose age it can't prove: without this no image would ever update. Images arrive through the weekly group (or a major PR) instead.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Non-major: one weekly branch, pushed to the default branch without a PR once CI is green, during working hours only (a merge may deploy).",
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest",
+        "lockFileMaintenance"
+      ],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major",
-      "schedule": ["before 7am on monday"],
+      "schedule": [
+        "before 7am on monday"
+      ],
       "automerge": true,
       "automergeType": "branch",
-      "automergeSchedule": ["after 8am and before 3pm every weekday"]
+      "automergeSchedule": [
+        "after 8am and before 3pm every weekday"
+      ]
     },
     {
       "description": "Majors: one PR each, no schedule, first in the queue.",
-      "matchUpdateTypes": ["major"],
-      "labels": ["dependencies", "major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dependencies",
+        "major"
+      ],
       "prPriority": 10,
       "automerge": false
     }
